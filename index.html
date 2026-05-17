@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Administrativo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="dashboard-container">
+    <header class="topbar">
+        <div class="brand">
+          <button id="menu-toggle" class="menu-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú">☰</button>
+          <span class="logo">📊</span>
+          <div>
+          <h1>Admin Dashboard</h1>
+          <p>Panel de control académico</p>
+        </div>
+      </div>
+      <div class="topbar-actions d-flex align-items-center">
+        <a href="#" class="topbar-link me-2" id="messages-link" aria-label="Mensajes">
+            <i class="bi bi-envelope" aria-hidden="true" alt="Mensajes" title="Mensajes" aria-label="Mensajes"></i>
+            <span class="link-text ms-1">Mensajes</span>
+        </a>
+        <a href="#" class="topbar-link me-2" id="notifications-link" aria-label="Notificaciones">
+          <i class="bi bi-bell" aria-hidden="true" alt="Notificaciones" title="Notificaciones" aria-label="Notificaciones"></i>
+          <span class="link-text ms-1">Notificaciones</span>
+        </a>
+        <a href="#" class="topbar-link" id="profile-link" aria-label="Perfil">
+          <img src="assets/images/blank-profile-picture.png" alt="Imagen de perfil" title="Perfil de usuario" aria-label="Perfil de usuario" class="profile-img rounded-circle me-1" />
+          <span class="link-text">Perfil</span>
+        </a>
+      </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar" role="navigation">
+      <nav>
+        <ul>
+          <li><a href="#"><i class="bi bi-house-door-fill me-2" aria-hidden="true"></i>Inicio</a></li>
+          <li><a href="#"><i class="bi bi-people-fill me-2" aria-hidden="true"></i>Estudiantes</a></li>
+          <li><a href="#"><i class="bi bi-book-half me-2" aria-hidden="true"></i>Cursos</a></li>
+          <li><a href="#"><i class="bi bi-bar-chart-fill me-2" aria-hidden="true"></i>Reportes</a></li>
+          <li><a href="#"><i class="bi bi-gear-fill me-2" aria-hidden="true"></i>Ajustes</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section class="overview-cards">
+        <article class="card">
+          <h2>120</h2>
+          <p>Estudiantes activos</p>
+        </article>
+        <article class="card">
+          <h2>8</h2>
+          <p>Cursos disponibles</p>
+        </article>
+        <article class="card">
+          <h2>24</h2>
+          <p>Profesores asignados</p>
+        </article>
+        <article class="card">
+          <h2>15</h2>
+          <p>Eventos programados</p>
+        </article>
+      </section>
+
+      <section class="charts-section container-fluid mt-3">
+        <div class="row g-3">
+          <div class="col-lg-4 col-md-6">
+            <div class="card chart-card">
+              <div class="card-body">
+                <h5 class="card-title">Usuarios por mes</h5>
+                <canvas id="chartUsers"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="card chart-card">
+              <div class="card-body">
+                <h5 class="card-title">Inscripciones (semanal)</h5>
+                <canvas id="chartEnroll"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="card chart-card">
+              <div class="card-body">
+                <h5 class="card-title">Distribución por curso</h5>
+                <canvas id="chartCourses"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="analytics-grid">
+        <article class="analytics-card">
+          <h2>Resumen mensual</h2>
+          <p>La asistencia se mantiene estable y los cursos nuevos continúan creciendo.</p>
+        </article>
+        <article class="table-card">
+          <h2>Últimas inscripciones</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Curso</th>
+                <th>Fecha</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>María Pérez</td>
+                <td>Diseño Web</td>
+                <td>15/05/2026</td>
+              </tr>
+              <tr>
+                <td>Carlos Ruiz</td>
+                <td>CSS Avanzado</td>
+                <td>14/05/2026</td>
+              </tr>
+              <tr>
+                <td>Ana Torres</td>
+                <td>Flexbox y Grid</td>
+                <td>13/05/2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+    </main>
+  <footer class="site-footer mt-3">
+    <div class="container-fluid">
+      <div class="d-flex justify-content-between align-items-center small text-muted">
+        <span>© 2026 Universidad — Dashboard educativo</span>
+        <span>Versión 1.0 · Contacto: info@universidad.edu</span>
+      </div>
+    </div>
+  </footer>
+
+  </div>
+
+  <div class="mobile-overlay" id="mobile-overlay" aria-hidden="true"></div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>

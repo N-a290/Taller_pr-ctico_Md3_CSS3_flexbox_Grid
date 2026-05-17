@@ -1,1 +1,1 @@
-# Taller_pr-ctico_Md3_CSS3_flexbox_Grid
+# Actividad 3.  Taller práctico implementado CSS3, felxbox y Grid
