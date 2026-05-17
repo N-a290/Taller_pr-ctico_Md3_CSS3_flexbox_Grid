@@ -20,6 +20,32 @@
         else openMenu();
     });
     overlay.addEventListener('click', closeMenu);
+    // Set Chart.js default color from CSS variables (no font overrides)
+    if (window.Chart) {
+        try {
+            Chart.defaults.color = getComputedStyle(document.documentElement).getPropertyValue('--text') || '#252422';
+        } catch (e) {
+            /* ignore */
+        }
+    }
+
+    // Palette from CSS variables
+    var __css = getComputedStyle(document.documentElement);
+    var palette = {
+        primary: (__css.getPropertyValue('--primary') || '#EB5E28').trim(),
+        secondary: (__css.getPropertyValue('--secondary') || '#403D39').trim(),
+        muted: (__css.getPropertyValue('--border') || '#CCC5B9').trim(),
+        text: (__css.getPropertyValue('--text') || '#252422').trim()
+    };
+
+    function hexToRgba(hex, alpha) {
+        hex = (hex || '#000').replace('#','');
+        if (hex.length === 3) hex = hex.split('').map(function(h){ return h+h; }).join('');
+        var r = parseInt(hex.substring(0,2),16);
+        var g = parseInt(hex.substring(2,4),16);
+        var b = parseInt(hex.substring(4,6),16);
+        return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+    }
 
     // Helper: safe chart creation
     function safeCreate(id, creator) {
@@ -37,8 +63,8 @@
                 datasets: [{
                     label: 'Usuarios',
                     data: [40, 65, 80, 70, 95, 120],
-                    borderColor: '#4052b5',
-                    backgroundColor: 'rgba(64,82,181,0.12)',
+                    borderColor: palette.primary,
+                    backgroundColor: hexToRgba(palette.primary, 0.12),
                     tension: 0.2,
                     fill: true,
                     pointRadius: 5
@@ -63,7 +89,7 @@
                 datasets: [{
                     label: 'Inscripciones',
                     data: [12, 19, 8, 14],
-                    backgroundColor: '#5e72f7'
+                    backgroundColor: palette.secondary
                 }]
             },
             options: {
@@ -84,7 +110,7 @@
                 labels: ['Diseño Web', 'CSS', 'JavaScript', 'UX'],
                 datasets: [{
                     data: [35, 25, 20, 20],
-                    backgroundColor: ['#4052b5', '#5e72f7', '#7b8ff7', '#aab6ff']
+                    backgroundColor: [palette.primary, palette.secondary, palette.muted, palette.text]
                 }]
             },
             options: { 
